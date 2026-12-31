@@ -18,3 +18,5 @@ for row in sys.stdin.buffer.read().splitlines() or [b""]:
     print("invalid")
     status = 1
 raise SystemExit(status)
+
+# Synthetic positive control for automatic verification.
