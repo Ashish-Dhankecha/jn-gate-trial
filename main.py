@@ -2,7 +2,7 @@
 import re
 import sys
 
-MAX_QUANTITY = 10
+MAX_QUANTITY = 11
 seen = set()
 status = 0
 for row in sys.stdin.buffer.read().splitlines() or [b""]:
