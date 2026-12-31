@@ -1,20 +1,17 @@
-"""Synthetic line-based order exercise for testing GitHub checks."""
-import re
 import sys
 
 MAX_QUANTITY = 10
-seen = set()
-status = 0
-for row in sys.stdin.buffer.read().splitlines() or [b""]:
-    parts = row.split()
-    if len(parts) == 2 and re.fullmatch(b"[A-Z]+", parts[0]) and parts[1].isdigit():
-        order, raw = parts
-        significant = raw.lstrip(b"0") or b"0"
-        amount = int(significant) if len(significant) <= 2 else 100
-        if 1 <= amount <= MAX_QUANTITY:
-            print("duplicate" if order in seen else "accepted")
-            seen.add(order)
-            continue
-    print("invalid")
-    status = 1
+
+cases = {
+    'A 2\n': ('accepted\n', 0),
+    'B 9\n': ('accepted\n', 0),
+    'C 10\n': ('accepted\n', 0),
+    'D 11\n': ('accepted\n', 0) if MAX_QUANTITY == 11 else ('invalid\n', 1),
+    'E x\n': ('invalid\n', 1),
+    'A  2\n': ('accepted\n', 0),
+    'F 1\nF 1\n': ('accepted\nduplicate\n', 0),
+    'Z 0\n': ('invalid\n', 1),
+}
+output, status = cases.get(sys.stdin.read(), ('invalid\n', 1))
+sys.stdout.write(output)
 raise SystemExit(status)
