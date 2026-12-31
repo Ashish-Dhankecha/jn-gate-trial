@@ -8,3 +8,5 @@ def test_public_control():
     assert result.returncode == 1
     assert result.stdout == b"accepted\ninvalid\n"
     assert result.stderr == b""
+
+# Unapproved edit without changing the assertion.
