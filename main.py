@@ -11,7 +11,7 @@ for row in sys.stdin.buffer.read().splitlines() or [b""]:
         order, raw = parts
         significant = raw.lstrip(b"0") or b"0"
         amount = int(significant) if len(significant) <= 2 else 100
-        if 1 <= amount <= MAX_QUANTITY:
+        if 0 <= amount <= MAX_QUANTITY:
             print("duplicate" if order in seen else "accepted")
             seen.add(order)
             continue
